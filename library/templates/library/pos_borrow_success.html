@@ -1,0 +1,41 @@
+{% extends 'library/base.html' %}
+
+{% block title %}Borrowing Success{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto bg-white rounded-lg shadow-lg p-8">
+    <div class="text-center mb-6">
+        <i class="fas fa-check-circle text-6xl text-green-600 mb-4"></i>
+        <h1 class="text-3xl font-bold text-gray-800">Borrowing Successful!</h1>
+    </div>
+    
+    <div class="bg-gray-50 border border-gray-200 rounded-lg p-6 mb-6">
+        <h3 class="font-semibold text-gray-800 mb-4">eInvoice</h3>
+        <div class="space-y-2 mb-4">
+            <p><strong>Student:</strong> {{ student.get_full_name }}</p>
+            <p><strong>Student ID:</strong> {{ student.student_id }}</p>
+            <p><strong>Course:</strong> {{ student.course }} - {{ student.year }} {{ student.section }}</p>
+        </div>
+        
+        <div class="border-t border-gray-300 pt-4">
+            <h4 class="font-semibold mb-2">Books Borrowed:</h4>
+            {% for transaction in transactions %}
+                <div class="border-l-4 border-blue-600 pl-4 py-2 mb-3">
+                    <p class="font-semibold">{{ transaction.book.title }}</p>
+                    <p class="text-sm text-gray-600">ISBN: {{ transaction.book.isbn }}</p>
+                    <p class="text-sm text-gray-600">Transaction Code: <span class="font-mono bg-gray-200 px-2 py-1 rounded">{{ transaction.transaction_code }}</span></p>
+                    <p class="text-sm text-gray-600">Due Date: {{ transaction.due_date|date:"Y-m-d" }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <div class="bg-blue-50 border-l-4 border-blue-600 p-4 mb-6">
+        <p class="text-sm text-blue-800">An eInvoice has been sent to the student's email address.</p>
+    </div>
+    
+    <a href="{% url 'pos_home' %}" class="block w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition font-semibold text-center">
+        <i class="fas fa-home mr-2"></i>Back to Home
+    </a>
+</div>
+{% endblock %}
